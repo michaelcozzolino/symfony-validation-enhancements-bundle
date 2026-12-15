@@ -2,17 +2,21 @@
 
 namespace MichaelCozzolino\SymfonyValidationEnhancementsBundle;
 
-use MichaelCozzolino\SymfonyValidationEnhancementsBundle\DependencyInjection\MichaelCozzolinoSymfonyValidationEnhancementsBundleExtension;
-use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
-use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Symfony\Component\DependencyInjection\Kernel\AbstractBundle;
 
 /**
  * @psalm-api
  */
 class SymfonyValidationEnhancementsBundle extends AbstractBundle
 {
-    public function getContainerExtension(): ?ExtensionInterface
+    /**
+     * @param array<array-key, mixed> $config
+     */
+    #[\Override]
+    public function loadExtension(array $config, ContainerConfigurator $configurator, ContainerBuilder $container): void
     {
-        return new MichaelCozzolinoSymfonyValidationEnhancementsBundleExtension();
+        $configurator->import(__DIR__ . '/../config/services.php');
     }
 }
