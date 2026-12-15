@@ -3,6 +3,7 @@
 namespace MichaelCozzolino\SymfonyValidationEnhancementsBundle\Validator\Constraint;
 
 use Attribute;
+use Override;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -19,6 +20,7 @@ class NonEmptyString extends Assert\Length
         parent::__construct(min: 1, max: $max);
     }
 
+    #[Override]
     public function validatedBy(): string
     {
         return NonEmptyStringValidator::class;

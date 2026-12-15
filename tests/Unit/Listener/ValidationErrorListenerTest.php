@@ -29,7 +29,7 @@ beforeEach(function () {
 
 it('sets the response with the correct validation errors', function (array $arguments, int $statusCode) {
     $kernelMock  = Mockery::mock(HttpKernelInterface::class);
-    $requestMock = Mockery::mock(Request::class);
+    $requestMock = new Request();
     $requestType = 1;
 
     $controllerArgumentsEvent = new ControllerArgumentsEvent(
@@ -90,7 +90,7 @@ it(
     'does not set any response when the request is not the main one',
     function (int $controllerArgumentsEventRequestType, int $exceptionEventRequestType) {
         $kernelMock  = Mockery::mock(HttpKernelInterface::class);
-        $requestMock = Mockery::mock(Request::class);
+        $requestMock = new Request();
 
         $controllerArgumentsEvent = new ControllerArgumentsEvent(
             $kernelMock,
@@ -130,7 +130,7 @@ it(
 
 it('does not set any response when there is no MapRequestPayload or MapQueryString', function () {
     $kernelMock  = Mockery::mock(HttpKernelInterface::class);
-    $requestMock = Mockery::mock(Request::class);
+    $requestMock = new Request();
 
     $controllerArgumentsEvent = new ControllerArgumentsEvent(
         $kernelMock,
@@ -166,7 +166,7 @@ it('does not set any response when there is no MapRequestPayload or MapQueryStri
 
 it('does not set any response when the exception is not an http exception', function () {
     $kernelMock  = Mockery::mock(HttpKernelInterface::class);
-    $requestMock = Mockery::mock(Request::class);
+    $requestMock = new Request();
 
     $controllerArgumentsEvent = new ControllerArgumentsEvent(
         $kernelMock,
@@ -202,7 +202,7 @@ it('does not set any response when the exception is not an http exception', func
 
 it('does not set any response when the previous exception is not a validation failed exception', function () {
     $kernelMock  = Mockery::mock(HttpKernelInterface::class);
-    $requestMock = Mockery::mock(Request::class);
+    $requestMock = new Request();
 
     $controllerArgumentsEvent = new ControllerArgumentsEvent(
         $kernelMock,

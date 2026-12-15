@@ -46,13 +46,7 @@ class ValidationErrorBuilder
             );
         }
 
-        /**
-         * @noinspection PhpCastIsUnnecessaryInspection
-         *
-         * The return value will never be an object as an array is always passed to {@see PropertyAccessor::setValue},
-         * but the cast is needed for both static analysis.
-         */
-        return (array) $errors;
+        return $errors;
     }
 
     /**

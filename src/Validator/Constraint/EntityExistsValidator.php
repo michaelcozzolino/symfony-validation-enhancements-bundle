@@ -3,6 +3,7 @@
 namespace MichaelCozzolino\SymfonyValidationEnhancementsBundle\Validator\Constraint;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Override;
 use ReflectionException;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
@@ -28,6 +29,7 @@ class EntityExistsValidator extends ConstraintValidator
      *
      * @return void
      */
+    #[Override]
     public function validate(mixed $value, Constraint $constraint): void
     {
         if ($constraint instanceof EntityExists === false) {

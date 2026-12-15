@@ -2,14 +2,16 @@
 
 namespace MichaelCozzolino\SymfonyValidationEnhancementsBundle\Validator\Constraint;
 
+use Override;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\Constraints\LengthValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 use function is_string;
 use function trim;
 
-class NonEmptyStringValidator extends LengthValidator
+final class NonEmptyStringValidator extends LengthValidator
 {
+    #[Override]
     public function validate(mixed $value, Constraint $constraint): void
     {
         if ($value === null) {
