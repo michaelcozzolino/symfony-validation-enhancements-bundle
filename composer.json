@@ -14,19 +14,19 @@
         }
     },
     "require": {
-        "php": ">=8.2",
-        "symfony/framework-bundle": "^7.2",
-        "symfony/validator": "^7.2",
-        "symfony/property-access": "^7.2",
+        "php": ">=8.4.1",
+        "symfony/framework-bundle": "^8.2",
+        "symfony/validator": "^8.2",
+        "symfony/property-access": "^8.2",
         "michaelcozzolino/php-redefinitions": "^0.1.0",
-        "doctrine/orm": "^3.3.0"
+        "doctrine/orm": "^3.8"
     },
     "require-dev": {
-        "symfony/phpunit-bridge": "^7.2",
+        "symfony/phpunit-bridge": "^8.2",
         "vimeo/psalm": "dev-master",
-        "mockery/mockery": "^1.6",
-        "pestphp/pest": "^3.5",
-        "phpstan/phpstan": "^2.0"
+        "mockery/mockery": "^1.6.15",
+        "pestphp/pest": "^5.4",
+        "phpstan/phpstan": "^2.4"
     },
     "scripts": {
         "psalm": [
